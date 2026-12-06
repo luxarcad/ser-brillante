@@ -1,0 +1,54 @@
+.arc-panel {
+  height: var(--arc-height, clamp(360px, 70svh, 640px));
+  isolation: isolate;
+}
+.arc-panel > canvas { visibility: hidden; }
+.arc-panel[data-enhanced] > canvas { visibility: visible; }
+.arc-panel > canvas:active { cursor: grabbing; }
+.arc-fallback {
+  position: absolute;
+  top: 49%;
+  transform: translateY(-50%);
+  inset-inline: 0;
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 max(24px, calc(50% - min(40vw, 220px)));
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+  align-items: start;
+}
+.arc-fallback li { flex: 0 0 min(80vw, 440px); scroll-snap-align: center; }
+.arc-fallback img { width: 100%; object-fit: cover; border-radius: 10px; margin-block: 0.5rem; }
+.arc-fallback strong { font-size: 1.1rem; }
+.arc-fallback p { font-size: .9rem; }
+.arc-panel[data-enhanced] .arc-fallback:not(:focus-within) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+}
+.arc-panel[data-enhanced]:has(.arc-fallback:focus-within) > canvas { visibility: hidden; }
+.arc-controls {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: .5rem;
+}
+.arc-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.arc-controls button:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.stack-static { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; padding: 2rem max(1rem,5vw); margin: 0; }
+.stack-static li { overflow: hidden; }
