@@ -3,7 +3,8 @@ header { position:relative; z-index:5; border-bottom:1px solid var(--line) }
 .topbar,.nav,.nav-actions,.brand,.appointment,.text-link,.location,.eyebrow,.section-heading,.hero-actions,.hero-art figcaption,.hero-art figcaption span,.service-more,footer .shell,footer a,.address a { display:flex; align-items:center }
 .topbar { min-height:84px; justify-content:space-between; gap:1.5rem }
 .brand { gap:10px; flex-shrink:0 }
-.brand img { width:40px; height:40px; object-fit:contain }
+.brand img { width:42px; height:42px; padding:4px; border:1px solid #e6e9e3; border-radius:11px; background:#fff; object-fit:contain; box-shadow:0 3px 12px #153f3c18; animation:brand-entry .75s cubic-bezier(.2,.75,.25,1) both }
+@keyframes brand-entry { from { opacity:0; transform:translateY(7px) scale(.88) } to { opacity:1; transform:translateY(0) scale(1) } }
 .brand>span { display:grid; gap:5px; font:600 25px/.95 var(--display); letter-spacing:-.055em }
 .brand small { font:600 8px/1.2 var(--sans); text-transform:uppercase; letter-spacing:.18em; color:var(--teal) }
 .nav { gap:clamp(16px,2.4vw,37px); font-size:14px; font-weight:500 }
@@ -23,6 +24,8 @@ h1,h2,h3 { font-family:var(--display); font-weight:400 }
 h1 { font-size:clamp(57px,5.75vw,91px); line-height:1.035; letter-spacing:-.064em; margin:23px 0 }
 em { font-weight:400; color:var(--teal) }
 .lead { font-size:clamp(16px,1.2vw,18px); line-height:1.72; color:var(--muted); max-width:440px }
+.privacy-note { display:flex; align-items:center; gap:8px; margin-top:16px; color:var(--teal); font-size:13px; font-weight:600 }
+.privacy-note svg { flex:none }
 .hero-actions { gap:26px; margin-top:30px; flex-wrap:wrap }
 .text-link { gap:8px; font-size:14px; font-weight:600 }
 .location { gap:7px; margin-top:30px; font-size:12px; color:var(--muted) }
@@ -63,19 +66,64 @@ h2 { font-size:clamp(42px,4.2vw,66px); line-height:1.1; letter-spacing:-.055em }
 .step-face>span { text-transform:uppercase; letter-spacing:.15em; font-size:11px; font-weight:700; margin-bottom:12px }
 .step-face h3 { font-size:clamp(26px,3vw,46px); letter-spacing:-.05em; line-height:1.1; margin:12px 0 }
 .step-face p { font-size:clamp(13px,1.2vw,17px); line-height:1.5 }
-.stack-static li { min-height:265px }
 .pause { background:var(--surface); padding-bottom:30px }
 .pause>.shell { padding-bottom:0 }
 .gallery { --arc-height:clamp(380px,60svh,580px) }
+.music-tracks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:12px; max-width:960px; padding-top:20px }
+.mood-pill { position:relative; display:flex; align-items:center; gap:14px; width:100%; min-height:80px; padding:10px 14px; overflow:hidden; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--card); box-shadow:0 8px 24px #163f3c12; text-align:left; cursor:pointer }
+.mood-pill:focus-visible { outline:3px solid var(--teal); outline-offset:3px }
+.mood-pill canvas { position:absolute; inset-block:0; right:0; width:60%; height:100%; pointer-events:none }
+.mood-pill-play { position:relative; z-index:1; display:grid; width:52px; height:52px; flex:none; place-items:center; border-radius:50%; color:var(--paper); background:var(--teal) }
+.mood-pill-icon { width:20px; height:20px; fill:currentColor }
+.mood-pill-icon-play { transform:translateX(2px) }
+.mood-pill-label { position:relative; z-index:1; min-width:0; padding:5px 12px 5px 3px; border-radius:999px; background:color-mix(in srgb,var(--card) 88%,transparent); box-shadow:0 0 18px 10px var(--card) }
+.mood-pill-title { display:block; overflow:hidden; font-size:15px; font-weight:650; letter-spacing:-.02em; text-overflow:ellipsis; white-space:nowrap }
+.mood-pill-subtitle { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:11px }
+.mood-pill-bars { display:flex; height:12px; flex:none; align-items:flex-end; gap:2px }
+.mood-pill-bar { width:2px; height:100%; transform-origin:bottom; border-radius:3px; background:var(--teal) }
 .contact-inner { display:grid; grid-template-columns:1.2fr 1fr; gap:7%; align-items:center }
-.contact .appointment { margin-top:22px }
+.contact .appointment-slider { margin-top:22px }
 .address { border-left:1px solid var(--line); padding-left:12% }
 .address>svg { margin-bottom:15px; color:var(--teal) }
 .address p { margin:10px 0 }
+.appointment-info { display:grid; gap:14px; margin-top:22px; padding-top:17px; border-top:1px solid var(--line) }
+.appointment-info p { display:grid; gap:4px }
+.appointment-info strong { color:var(--ink); font-size:14px }
 .address a { width:max-content; gap:12px; color:var(--teal); font-weight:600 }
+.map-panel { display:grid; grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(26px,5vw,70px); margin-top:64px; padding-top:38px; border-top:1px solid var(--line) }
+.map-copy { max-width:390px }
+.map-copy h3 { margin:15px 0; font-size:clamp(30px,3.1vw,46px); line-height:1.15; letter-spacing:-.045em }
+.map-copy>p:not(.eyebrow) { color:var(--muted); font-size:15px; line-height:1.65 }
+.map-link { display:flex; align-items:center; gap:8px; width:max-content; margin-top:20px; color:var(--teal); font-size:14px; font-weight:650 }
+.map-link:hover { text-decoration:underline; text-underline-offset:4px }
+.consultorio-map { display:block; width:100%; height:min(450px,40vw); min-height:320px; border:0; border-radius:16px; background:var(--surface); box-shadow:0 12px 35px #153f3c18 }
+.social-area { display:grid; gap:12px; margin-top:27px }
+.contact-socials { justify-content:flex-start }
+.social-tooltip { display:flex; align-items:center; gap:12px; margin:0; padding:0; list-style:none }
+.social-tooltip-item { position:relative; display:grid; place-items:center }
+.social-tooltip-link { position:relative; display:grid; width:48px; height:48px; place-items:center; overflow:hidden; border:1px solid var(--line); border-radius:50%; background:var(--card); transition:box-shadow .25s ease,transform .25s ease }
+.social-tooltip-link:hover,.social-tooltip-link:focus-visible { transform:translateY(-2px); box-shadow:0 8px 20px color-mix(in srgb,var(--social-color) 26%,transparent) }
+.social-tooltip-fill { position:absolute; right:0; bottom:0; left:0; height:0; background:var(--social-color); transition:height .28s ease }
+.social-tooltip-link:hover .social-tooltip-fill,.social-tooltip-link:focus-visible .social-tooltip-fill { height:100% }
+.social-tooltip-link img { position:relative; z-index:1; width:27px; height:27px; transition:transform .25s ease }
+.social-tooltip-link:hover img,.social-tooltip-link:focus-visible img { transform:scale(1.06); filter:brightness(0) invert(1) }
+.social-tooltip-label { position:absolute; z-index:2; bottom:-39px; left:50%; visibility:hidden; padding:6px 10px; transform:translate(-50%,4px); border-radius:6px; background:var(--social-color); color:white; font-size:12px; white-space:nowrap; opacity:0; transition:opacity .2s ease,transform .2s ease,visibility .2s }
+.social-tooltip-item:hover .social-tooltip-label,.social-tooltip-item:focus-within .social-tooltip-label { visibility:visible; transform:translate(-50%,0); opacity:1 }
+.step-contact-overlay { position:absolute; z-index:30; bottom:clamp(22px,6vh,60px); left:50%; visibility:hidden; transform:translateX(-50%); opacity:0; pointer-events:none; transition:opacity .2s ease,visibility .2s ease }
+.step-stack-panel[data-active-step="1"] .step-contact-overlay { visibility:visible; opacity:1; pointer-events:auto }
+.step-contact-content { display:grid; justify-items:center; gap:8px; width:max-content; max-width:min(92vw,340px); padding:10px 12px 12px; border:1px solid var(--line); border-radius:17px; background:var(--card); color:var(--ink); box-shadow:0 12px 30px #163f3c20; font-size:12px; font-weight:650 }
+.step-contact-content .slide-commit { pointer-events:auto }
+.stack-static li { position:relative; min-height:265px }
+.stack-static .step-contact-overlay { bottom:14px; visibility:visible; opacity:1; pointer-events:auto }
 footer { border-top:1px solid var(--line) }
 footer .shell { justify-content:space-between; padding-block:27px }
 footer .shell>a:last-child { gap:6px; font-size:12px }
+@media(max-width:1000px) {
+ .topbar .nav { display:none }
+ .menu-toggle { display:block }
+ .topbar .nav.open { position:absolute; left:0; right:0; top:100%; display:grid; gap:0; padding:8px 5%; background:var(--paper); border-block:1px solid var(--line); box-shadow:0 10px 20px #163f3c12 }
+ .topbar .nav.open a { padding:13px 0 }
+}
 @media(max-width:900px) {
  .shell { width:90% }
  .nav { gap:14px; font-size:13px }
@@ -86,11 +134,11 @@ footer .shell>a:last-child { gap:6px; font-size:12px }
 }
 @media(max-width:740px) {
  .topbar { min-height:70px; gap:12px }
- .brand img { width:32px;height:32px }
+ .brand img { width:38px;height:38px; padding:3px }
  .brand>span { font-size:22px }
  .brand small { font-size:6.8px }
  .nav-actions { gap:4px }
- .nav-actions .appointment { font-size:12px; padding:9px 12px; gap:5px }
+ .nav-actions .appointment-slider-compact { display:none }
  .menu-toggle { display:block }
  .nav { display:none }
  .nav.open { position:absolute; left:0; right:0; top:100%; display:grid; gap:0; padding:8px 5%; background:var(--paper); border-block:1px solid var(--line); box-shadow:0 10px 20px #163f3c12 }
@@ -98,6 +146,7 @@ footer .shell>a:last-child { gap:6px; font-size:12px }
  .hero { grid-template-columns:1fr; gap:27px; padding-block:42px 32px }
  h1 { font-size:clamp(56px,11vw,76px); margin:18px 0 }
  .hero-actions { margin-top:23px; gap:18px }
+ .privacy-note { max-width:300px; align-items:flex-start; line-height:1.5 }
  .location { margin-top:19px }
  .hero-art { max-width:520px; justify-self:center }
  .lake { height:clamp(260px,67vw,365px) }
@@ -109,5 +158,10 @@ footer .shell>a:last-child { gap:6px; font-size:12px }
  .service-icon { margin-bottom:14px }
  .contact-inner { gap:35px }
  .address { padding:24px 0 0; border-left:0; border-top:1px solid var(--line) }
- .step-face { padding:20px }
+ .map-panel { grid-template-columns:1fr; gap:24px; margin-top:42px; padding-top:28px }
+ .map-copy { max-width:none }
+ .consultorio-map { height:330px; min-height:0 }
+ .step-face { padding:20px 20px 92px }
+ .music-tracks { gap:10px }
 }
+@media(prefers-reduced-motion:reduce) { .brand img { animation:none } }

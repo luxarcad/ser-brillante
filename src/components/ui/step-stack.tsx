@@ -180,6 +180,11 @@ export function StepStack({ steps, marquee = "How It Works", length = 5, aspect 
           s.x += s.v * h;
         }
       });
+      let activeStep = 0;
+      spring.forEach((step, index) => {
+        if (step.x >= 0.85) activeStep = index;
+      });
+      pane.dataset.activeStep = String(activeStep);
       // The deck leans with how fast you scroll, on a softer spring.
       const leanGoal = reduced ? 0 : clamp(speed * 26, -1, 1);
       for (let q = 0; q < sub; q++) {
@@ -278,9 +283,10 @@ export function StepStack({ steps, marquee = "How It Works", length = 5, aspect 
     return (
       <section className={className}>
         <ol className="stack-static">
-          {steps.map((step) => (
+          {steps.map((step, index) => (
             <li key={step.label} aria-label={step.label} style={{ aspectRatio: 1 / aspect, borderRadius: radius }}>
               {step.content}
+              {index === 1 && children && <div className="step-contact-overlay">{children}</div>}
             </li>
           ))}
         </ol>
@@ -290,8 +296,8 @@ export function StepStack({ steps, marquee = "How It Works", length = 5, aspect 
 
   return (
     <section ref={section} className={`relative ${className}`} style={{ height: `calc(${length} * 100svh)` }}>
-      <div ref={panel} className="sticky top-0 h-svh overflow-hidden" style={{ "--tint": tint, "--tint-ink": tintInk, "--radius": `${radius}px`, "--p": 0 } as CSSProperties}>
-        {children}
+      <div ref={panel} className="step-stack-panel sticky top-0 h-svh overflow-hidden" style={{ "--tint": tint, "--tint-ink": tintInk, "--radius": `${radius}px`, "--p": 0 } as CSSProperties}>
+        {children && <div className="step-contact-overlay">{children}</div>}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden">
           <div data-band className={`flex w-max whitespace-nowrap will-change-transform ${marqueeClassName}`}>
             {[0, 1, 2, 3, 4].map((u) => (
